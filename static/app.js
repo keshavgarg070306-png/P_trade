@@ -317,7 +317,16 @@ async function handleOrderSubmit(e) {
             updateBalance();
             loadTableData();
         } else {
-            const errMsg = data.detail || "Exchange order execution rejected.";
+            let errMsg = "Exchange order execution rejected.";
+            if (data.detail) {
+                if (typeof data.detail === 'string') {
+                    errMsg = data.detail;
+                } else if (Array.isArray(data.detail)) {
+                    errMsg = data.detail.map(err => `${err.loc.join('.')}: ${err.msg}`).join(', ');
+                } else if (typeof data.detail === 'object') {
+                    errMsg = JSON.stringify(data.detail);
+                }
+            }
             showFeedback(false, "Order Failed", errMsg);
         }
     } catch (err) {

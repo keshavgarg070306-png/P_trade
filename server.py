@@ -24,7 +24,7 @@ class OrderRequest(BaseModel):
     side: str = Field(..., description="Order side: BUY or SELL")
     order_type: str = Field(..., description="Order type: MARKET or LIMIT")
     quantity: float = Field(..., description="Quantity to order")
-    price: float = Field(None, description="Price for LIMIT orders, must be null for MARKET")
+    price: float | None = Field(None, description="Price for LIMIT orders, must be null for MARKET")
 
 @app.post("/api/orders")
 def api_place_order(order: OrderRequest):
