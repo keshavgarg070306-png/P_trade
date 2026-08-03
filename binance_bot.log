@@ -1,0 +1,17 @@
+[2026-08-03 15:03:09,593] [WARNING] [bot]: Binance API credentials missing. Signed requests will fail.
+[2026-08-03 15:03:13,823] [WARNING] [bot]: Binance API credentials missing. Signed requests will fail.
+[2026-08-03 15:05:13,916] [WARNING] [bot]: Binance API credentials missing. Signed requests will fail.
+[2026-08-03 15:05:13,917] [INFO] [bot]: Preparing order parameters: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': '0.001'}
+[2026-08-03 15:05:13,917] [INFO] [bot]: API Request: POST /fapi/v1/order (Signed: True)
+[2026-08-03 15:15:08,483] [INFO] [bot]: Credentials missing. Automatically activating Mock Simulator Mode.
+[2026-08-03 15:15:08,483] [INFO] [bot]: --- BINANCE BOT IS RUNNING IN MOCK SIMULATOR MODE ---
+[2026-08-03 15:15:08,484] [INFO] [bot]: Preparing order parameters: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': '0.005'}
+[2026-08-03 15:15:08,484] [INFO] [bot]: [MOCK ENGINE] API Request: POST /fapi/v1/order - Params: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': '0.005'}
+[2026-08-03 15:15:08,796] [INFO] [bot]: [MOCK ENGINE] API Response: 200 OK (Placed Order 67465999)
+[2026-08-03 15:15:08,796] [INFO] [bot]: Order placed successfully: Order ID 67465999 - Status FILLED
+[2026-08-03 15:15:13,318] [INFO] [bot]: Credentials missing. Automatically activating Mock Simulator Mode.
+[2026-08-03 15:15:13,318] [INFO] [bot]: --- BINANCE BOT IS RUNNING IN MOCK SIMULATOR MODE ---
+[2026-08-03 15:15:13,319] [INFO] [bot]: Preparing order parameters: {'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'LIMIT', 'quantity': '0.002', 'price': '63000.0', 'timeInForce': 'GTC'}
+[2026-08-03 15:15:13,319] [INFO] [bot]: [MOCK ENGINE] API Request: POST /fapi/v1/order - Params: {'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'LIMIT', 'quantity': '0.002', 'price': '63000.0', 'timeInForce': 'GTC'}
+[2026-08-03 15:15:13,620] [INFO] [bot]: [MOCK ENGINE] API Response: 200 OK (Placed Order 92577430)
+[2026-08-03 15:15:13,620] [INFO] [bot]: Order placed successfully: Order ID 92577430 - Status NEW

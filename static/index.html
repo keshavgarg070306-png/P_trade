@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrimeTrade | Futures Trading Bot</title>
+    <!-- Modern Typography: Inter for text, Fira Code for numeric values -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Navigation Chrome -->
+        <header class="app-header">
+            <div class="brand">
+                <span class="logo-dot"></span>
+                <h1>Prime<span class="highlight">Trade</span></h1>
+                <span class="badge badge-testnet">Futures Testnet</span>
+            </div>
+            
+            <div class="header-right">
+                <div class="api-status" id="api-status-indicator">
+                    <span class="status-dot warning"></span>
+                    <span class="status-text">Checking credentials...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Balance Metrics Section -->
+        <section class="balance-card">
+            <div class="metric-group">
+                <span class="metric-label">Total Account Balance</span>
+                <span class="metric-value font-mono" id="balance-total">0.00 <span class="unit">USDT</span></span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-group">
+                <span class="metric-label">Available Margin</span>
+                <span class="metric-value font-mono" id="balance-available">0.00 <span class="unit">USDT</span></span>
+            </div>
+        </section>
+
+        <!-- Main Workspace Grid -->
+        <main class="workspace-grid">
+            
+            <!-- Column 1: Order Placement Form (Focal Area) -->
+            <div class="form-column">
+                <div class="order-form-card" id="order-form-card">
+                    <div class="card-header">
+                        <h2>Place Order</h2>
+                        <span class="header-line"></span>
+                    </div>
+                    
+                    <form id="order-form" autocomplete="off">
+                        <!-- Side Selector (BUY vs SELL) -->
+                        <div class="form-group">
+                            <label>Order Side</label>
+                            <div class="side-selector">
+                                <button type="button" class="side-btn buy active" data-side="BUY">
+                                    <span class="btn-dot"></span> BUY
+                                </button>
+                                <button type="button" class="side-btn sell" data-side="SELL">
+                                    <span class="btn-dot"></span> SELL
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Symbol Inputs with quick chips -->
+                        <div class="form-group">
+                            <div class="label-with-aside">
+                                <label for="symbol">Symbol</label>
+                                <span class="aside-info">USD-M Perpetual</span>
+                            </div>
+                            <input type="text" id="symbol" placeholder="BTCUSDT" value="BTCUSDT" required>
+                            <div class="symbol-chips">
+                                <span class="chip active" onclick="selectSymbol('BTCUSDT')">BTCUSDT</span>
+                                <span class="chip" onclick="selectSymbol('ETHUSDT')">ETHUSDT</span>
+                                <span class="chip" onclick="selectSymbol('SOLUSDT')">SOLUSDT</span>
+                            </div>
+                        </div>
+
+                        <!-- Order Type Selection -->
+                        <div class="form-group">
+                            <label for="order-type">Order Type</label>
+                            <select id="order-type">
+                                <option value="MARKET" selected>MARKET</option>
+                                <option value="LIMIT">LIMIT</option>
+                            </select>
+                        </div>
+
+                        <!-- Quantity input -->
+                        <div class="form-group">
+                            <label for="quantity">Quantity</label>
+                            <div class="input-container font-mono">
+                                <input type="number" id="quantity" step="any" min="0.0001" placeholder="0.001" required>
+                                <span class="input-unit" id="qty-unit">BTC</span>
+                            </div>
+                        </div>
+
+                        <!-- Price input (only for LIMIT) -->
+                        <div class="form-group" id="price-group" style="display: none;">
+                            <label for="price">Limit Price</label>
+                            <div class="input-container font-mono">
+                                <input type="number" id="price" step="any" min="0.01" placeholder="90000.00">
+                                <span class="input-unit">USDT</span>
+                            </div>
+                        </div>
+
+                        <!-- Execution Button -->
+                        <button type="submit" class="submit-btn" id="submit-btn">
+                            <span class="btn-text">Execute BUY Order</span>
+                            <span class="btn-loader-bar"></span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Column 2: History & Logs (Secondary Area) -->
+            <div class="feed-column">
+                <div class="tabs-container">
+                    <div class="tab-header">
+                        <button class="tab-btn active" data-tab="history">Order History</button>
+                        <button class="tab-btn" data-tab="open">Open Orders</button>
+                    </div>
+
+                    <div class="tab-content">
+                        <!-- Recent History Tab -->
+                        <div class="tab-pane active" id="tab-history">
+                            <div class="table-wrapper">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Time</th>
+                                            <th>Symbol</th>
+                                            <th>Type</th>
+                                            <th>Side</th>
+                                            <th class="align-right">Qty</th>
+                                            <th class="align-right">Price</th>
+                                            <th class="align-center">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="history-tbody">
+                                        <tr>
+                                            <td colspan="7" class="placeholder-row">Loading order history...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Open Orders Tab -->
+                        <div class="tab-pane" id="tab-open">
+                            <div class="table-wrapper">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Time</th>
+                                            <th>Symbol</th>
+                                            <th>Side</th>
+                                            <th class="align-right">Qty</th>
+                                            <th class="align-right">Price</th>
+                                            <th class="align-center">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="open-orders-tbody">
+                                        <tr>
+                                            <td colspan="6" class="placeholder-row">No active open orders</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Success Feedback Overlay Module -->
+    <div class="feedback-overlay" id="feedback-overlay">
+        <div class="feedback-card">
+            <div class="checkmark-wrapper">
+                <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                    <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+                    <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                </svg>
+            </div>
+            
+            <div class="cross-wrapper">
+                <svg class="cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                    <circle class="cross-circle" cx="26" cy="26" r="25" fill="none"/>
+                    <path class="cross-line-1" fill="none" d="M16 16l20 20"/>
+                    <path class="cross-line-2" fill="none" d="M36 16L16 36"/>
+                </svg>
+            </div>
+
+            <h3 id="feedback-title">Order Successful</h3>
+            <p id="feedback-message" class="font-mono">Order ID: 12345678 - Status: FILLED</p>
+            
+            <button type="button" class="feedback-close-btn" onclick="closeFeedback()">Dismiss</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

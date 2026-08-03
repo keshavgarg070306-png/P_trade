@@ -1,0 +1,53 @@
+{
+    "balance": 14687.4761,
+    "orders": [
+        {
+            "orderId": 67465999,
+            "symbol": "BTCUSDT",
+            "status": "FILLED",
+            "clientOrderId": "mock_459962",
+            "price": "62504.78",
+            "avgPrice": "62504.78",
+            "origQty": "0.005",
+            "executedQty": "0.005",
+            "cumQty": "0.005",
+            "timeInForce": "GTC",
+            "type": "MARKET",
+            "side": "BUY",
+            "time": 1785750308795,
+            "updateTime": 1785750308795
+        },
+        {
+            "orderId": 92577430,
+            "symbol": "BTCUSDT",
+            "status": "NEW",
+            "clientOrderId": "mock_568849",
+            "price": "63000.00",
+            "avgPrice": "0.00",
+            "origQty": "0.002",
+            "executedQty": "0.000",
+            "cumQty": "0.000",
+            "timeInForce": "GTC",
+            "type": "LIMIT",
+            "side": "SELL",
+            "time": 1785750313620,
+            "updateTime": 1785750313620
+        },
+        {
+            "orderId": 51676917,
+            "symbol": "BTCUSDT",
+            "status": "NEW",
+            "clientOrderId": "mock_208192",
+            "price": "63500.00",
+            "avgPrice": "0.00",
+            "origQty": "0.002",
+            "executedQty": "0.000",
+            "cumQty": "0.000",
+            "timeInForce": "GTC",
+            "type": "LIMIT",
+            "side": "SELL",
+            "time": 1785751409092,
+            "updateTime": 1785751409092
+        }
+    ]
+}
